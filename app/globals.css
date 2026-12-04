@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Named Palette Colors */
+  --color-cream-gold: #FFF1C2;
+  --color-champagne-gold: #F7E7CE;
+  --color-deep-royal-red: #4A001F;
+  --color-royal-burgundy: #650014;
+  --color-crimson-red: #800020;
+  --color-dark-red: #8B0000;
+  --color-metallic-gold: #D4AF37;
+  --color-antique-gold: #9A641A;
+  --color-light-gold: #F7E7B2;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Semantic Element Tokens */
+  --color-page-bg: #FFF1C2;
+  --color-navbar-bg: #F7E7CE;
+  --color-hero-border: #4A001F;
+  --color-title-primary: #650014;
+  --color-btn-primary: #800020;
+  --color-btn-hover: #8B0000;
+  --color-outline-gold: #D4AF37;
+  --color-accent-gold: #9A641A;
+  --color-card-bg: #F7E7B2;
+  --color-text-body: #4A001F;
 }
