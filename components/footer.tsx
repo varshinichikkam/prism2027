@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const NAV_LINKS = [
@@ -43,9 +44,27 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-6 pt-5 border-t border-outline-gold/50 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-text-body">
+        <div className="mt-6 pt-5 border-t border-outline-gold/50 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-text-body">
           <p>&copy; 2027 Prism 2K27. All rights reserved.</p>
-          <p className="text-accent-gold">Ebhigna 2027</p>
+
+          <div className="flex items-center gap-2.5">
+            <div className="relative w-7 h-7 rounded-full overflow-hidden border border-outline-gold bg-cream-gold shrink-0">
+              <Image
+                src="/bbclogo.jpeg"
+                alt="Basement Blues Club Logo"
+                fill
+                sizes="28px"
+                className="object-cover object-center"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+            <span className="text-text-body">
+              Organized by{" "}
+              <span className="font-bold text-title-primary">
+                Basement Blues Club
+              </span>
+            </span>
+          </div>
         </div>
       </div>
     </footer>
