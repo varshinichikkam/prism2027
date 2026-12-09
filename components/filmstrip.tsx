@@ -55,25 +55,25 @@ const FILM_FRAMES: FilmFrame[] = [
   },
 ];
 
-const SPROCKETS_PER_FRAME = 6;
+const SPROCKETS_PER_FRAME = 4;
 const TRACK_REPEATS = [0, 1, 2];
 
 function SprocketRow({ code, position }: { code: string; position: "top" | "bottom" }) {
   return (
     <div
       aria-hidden="true"
-      className={`w-full flex items-center justify-between gap-1.5 px-1.5 ${
-        position === "top" ? "pb-1" : "pt-1"
+      className={`w-full flex items-center justify-between gap-0.5 px-0.5 ${
+        position === "top" ? "pb-0.5" : "pt-0.5"
       }`}
     >
-      <span className="text-[7px] sm:text-[8px] font-mono font-bold tracking-[0.16em] text-champagne-gold/75 select-none shrink-0">
+      <span className="text-[5px] sm:text-[6px] font-mono font-bold tracking-[0.08em] text-champagne-gold/75 select-none shrink-0">
         {position === "top" ? `P27•${code}` : `35MM`}
       </span>
-      <div className="flex items-center justify-between gap-1.5 flex-1">
+      <div className="flex items-center justify-between gap-0.5 flex-1">
         {Array.from({ length: SPROCKETS_PER_FRAME }).map((_, index) => (
           <span
             key={index}
-            className="h-2 sm:h-2.5 w-3 sm:w-3.5 rounded-[2px] bg-warm-ivory/90 border border-outline-gold/80 shadow-[inset_0_1px_2px_var(--color-deep-royal-red)] shrink-0"
+            className="h-1 sm:h-1.5 w-1.5 sm:w-2 rounded-[1.5px] bg-warm-ivory/90 border border-outline-gold/80 shadow-[inset_0_1px_1px_var(--color-deep-royal-red)] shrink-0"
           />
         ))}
       </div>
@@ -91,19 +91,19 @@ function FilmStripTrack({
   return (
     <div
       aria-hidden={trackKey === "copy" ? true : undefined}
-      className="flex shrink-0 items-stretch gap-2.5 sm:gap-3 pr-2.5 sm:pr-3"
+      className="flex shrink-0 items-stretch gap-1.5 sm:gap-2 pr-1.5 sm:pr-2"
     >
       {TRACK_REPEATS.map((repeatIdx) =>
         FILM_FRAMES.map((frame) => (
           <div
             key={`${trackKey}-${repeatIdx}-${frame.id}`}
-            className="group relative flex flex-col shrink-0 w-[124px] sm:w-[144px] md:w-[164px]"
+            className="group relative flex flex-col shrink-0 w-[64px] sm:w-[76px] md:w-[88px]"
           >
             <SprocketRow code={frame.code} position="top" />
 
             {/* Compact rectangular cinema frame */}
-            <div className="relative w-full aspect-[16/10] rounded-[4px] p-[1.5px] bg-gradient-to-br from-outline-gold via-champagne-gold/75 to-accent-gold shadow-[0_6px_14px_-4px_var(--color-deep-royal-red)]">
-              <div className="relative w-full h-full rounded-[3px] overflow-hidden bg-deep-royal-red border border-warm-ivory/25">
+            <div className="relative w-full aspect-[16/10] rounded-[3px] p-[1px] bg-gradient-to-br from-outline-gold via-champagne-gold/75 to-accent-gold shadow-[0_4px_10px_-3px_var(--color-deep-royal-red)]">
+              <div className="relative w-full h-full rounded-[2px] overflow-hidden bg-deep-royal-red border border-warm-ivory/25">
                 <motion.div
                   style={{ y: imageParallaxY }}
                   className="absolute inset-x-0 -top-[8%] h-[116%] w-full will-change-transform"
@@ -112,7 +112,7 @@ function FilmStripTrack({
                     src={frame.src}
                     alt={trackKey === "primary" && repeatIdx === 0 ? frame.alt : ""}
                     fill
-                    sizes="(max-width: 640px) 124px, (max-width: 768px) 144px, 164px"
+                    sizes="(max-width: 640px) 64px, (max-width: 768px) 76px, 88px"
                     className="object-cover contrast-[1.06] saturate-[1.05] brightness-[0.95] transition-transform duration-500 ease-out group-hover:scale-[1.05]"
                     referrerPolicy="no-referrer"
                   />
@@ -171,14 +171,14 @@ export default function FilmStrip() {
     <section
       ref={sectionRef}
       aria-label="PRISM 2K27 Vintage Cinema Film Strip"
-      className="relative w-full overflow-x-clip py-3 sm:py-4 bg-page-bg"
+      className="relative w-full overflow-x-clip py-1.5 sm:py-2 bg-page-bg"
     >
       {/* Compact horizontal celluloid film strip */}
       <motion.div
         style={{ y: stripParallaxY }}
         className="relative w-full will-change-transform"
       >
-        <div className="relative w-full overflow-hidden border-y-2 border-outline-gold bg-gradient-to-b from-deep-royal-red via-royal-burgundy to-deep-royal-red py-1.5 sm:py-2 shadow-[0_12px_28px_-10px_var(--color-deep-royal-red),0_-8px_20px_-10px_var(--color-deep-royal-red)]">
+        <div className="relative w-full overflow-hidden border-y-[1.5px] border-outline-gold bg-gradient-to-b from-deep-royal-red via-royal-burgundy to-deep-royal-red py-0.5 sm:py-1 shadow-[0_10px_22px_-10px_var(--color-deep-royal-red),0_-6px_16px_-10px_var(--color-deep-royal-red)]">
           {/* Inner champagne hairline borders */}
           <div
             aria-hidden="true"

@@ -184,10 +184,10 @@ export default function Categories() {
   return (
     <section
       id="events"
-      className="relative w-full bg-page-bg text-text-body py-12 sm:py-16 lg:py-20 overflow-x-clip"
+      className="relative w-full bg-page-bg text-text-body py-8 sm:py-16 lg:py-20 overflow-x-clip"
     >
       {/* Centered Heading */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-4 sm:mb-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-2 sm:mb-6">
         <p className="text-xs sm:text-sm font-bold tracking-[0.22em] uppercase text-accent-gold mb-2">
           Prism 2K27 Showcase
         </p>
@@ -204,9 +204,9 @@ export default function Categories() {
       {/* Tall Scroll-Controlled Sticky Gallery */}
       <div
         ref={galleryTrackRef}
-        className="relative w-full h-[220vh] sm:h-[250vh] lg:h-[270vh]"
+        className="relative w-full h-[175vh] md:h-[250vh] lg:h-[270vh]"
       >
-        <div className="sticky top-16 sm:top-20 h-[calc(100vh-4rem)] sm:h-[calc(100vh-5rem)] min-h-[480px] max-h-[820px] w-full flex flex-col items-center justify-center overflow-hidden px-4">
+        <div className="sticky top-16 sm:top-20 h-[400px] sm:h-[440px] md:h-[calc(100vh-5rem)] md:min-h-[480px] md:max-h-[820px] w-full flex flex-col items-center justify-center overflow-hidden px-4">
           {/* Cinema-inspired moving background circles and gold decorative rings */}
           <motion.div
             aria-hidden="true"
@@ -273,7 +273,7 @@ export default function Categories() {
           </div>
 
           {/* Mobile 5-Image Unfolding Gallery (2 top, 1 center, 2 bottom) */}
-          <div className="block md:hidden relative w-full max-w-[330px] h-[420px]">
+          <div className="block md:hidden relative w-full max-w-[330px] h-[372px]">
             {GALLERY_PETALS.map((petal) => (
               <PetalPhoto
                 key={`mobile-${petal.src}`}
@@ -314,27 +314,11 @@ export default function Categories() {
               </div>
             </motion.div>
           </div>
-
-          {/* Small Scroll Progress Bar */}
-          <div className="mt-3 sm:mt-5 w-40 sm:w-52 flex flex-col items-center gap-1.5">
-            <div className="w-full h-1.5 rounded-full bg-navbar-bg border border-outline-gold/60 overflow-hidden">
-              <motion.div
-                style={{
-                  scaleX: prefersReducedMotion ? 1 : smoothProgress,
-                  transformOrigin: "left",
-                }}
-                className="w-full h-full bg-btn-primary"
-              />
-            </div>
-            <span className="text-[10px] sm:text-xs font-bold tracking-[0.16em] uppercase text-accent-gold">
-              Scroll to Unfold
-            </span>
-          </div>
         </div>
       </div>
 
       {/* Cultural Events Section — Enters seamlessly after the gallery */}
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-6 sm:pb-10">
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-12 md:pt-16 pb-6 sm:pb-10">
         {/* Seamless ornamental bridge from gallery */}
         <motion.div
           aria-hidden="true"
@@ -342,9 +326,9 @@ export default function Categories() {
           whileInView={{ opacity: 1, scaleY: 1 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto mb-8 sm:mb-10 flex flex-col items-center origin-top"
+          className="mx-auto mb-4 sm:mb-8 md:mb-10 flex flex-col items-center origin-top"
         >
-          <span className="w-px h-10 sm:h-14 bg-outline-gold/80" />
+          <span className="w-px h-6 sm:h-12 md:h-14 bg-outline-gold/80" />
           <span className="mt-1.5 w-2.5 h-2.5 rotate-45 border border-outline-gold bg-title-primary" />
         </motion.div>
 
@@ -355,7 +339,7 @@ export default function Categories() {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center mb-10 sm:mb-12"
+          className="text-center mb-8 sm:mb-12"
         >
           <p className="text-xs sm:text-sm font-bold tracking-[0.22em] uppercase text-accent-gold mb-2">
             PRISM 2K27 Lineup
@@ -383,11 +367,10 @@ export default function Categories() {
               },
             },
           }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 max-w-5xl mx-auto"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-3.5 max-w-4xl mx-auto"
         >
           {EVENT_CATEGORIES.map((category) => {
             const isSelected = selectedCategory === category.id;
-            const numberLabel = String(category.id).padStart(2, "0");
 
             return (
               <motion.div
@@ -421,39 +404,30 @@ export default function Categories() {
                       prev === category.id ? null : category.id
                     )
                   }
-                  className={`group relative w-full h-full min-h-[82px] rounded-2xl p-[1.5px] text-left transition-all duration-200 cursor-pointer focus-visible:outline-none ${
+                  className={`group relative w-full h-full min-h-[56px] sm:min-h-[60px] rounded-xl p-[1.5px] text-center transition-all duration-200 cursor-pointer focus-visible:outline-none ${
                     isSelected
                       ? "bg-btn-primary ring-2 ring-outline-gold shadow-[0_14px_30px_-10px_var(--color-deep-royal-red)]"
                       : "bg-outline-gold/75 hover:bg-btn-primary hover:ring-2 hover:ring-outline-gold hover:shadow-[0_14px_30px_-10px_var(--color-deep-royal-red)] focus-visible:ring-2 focus-visible:ring-outline-gold"
                   }`}
                 >
                   <div
-                    className={`relative w-full h-full rounded-[14.5px] px-5 py-4 flex items-center justify-between gap-3 border transition-colors duration-200 ${
+                    className={`relative w-full h-full rounded-[10.5px] px-3.5 py-2.5 sm:px-4 sm:py-3 flex items-center justify-center gap-2 border transition-colors duration-200 ${
                       isSelected
                         ? "bg-navbar-bg border-outline-gold/80"
                         : "bg-warm-ivory border-hero-border/15 group-hover:bg-navbar-bg/60"
                     }`}
                   >
-                    <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="flex items-center justify-center gap-2 min-w-0">
                       <span
                         aria-hidden="true"
-                        className="text-2xl sm:text-[1.65rem] leading-none shrink-0"
+                        className="text-lg sm:text-xl leading-none shrink-0"
                       >
                         {category.emoji}
                       </span>
-                      <span className="text-sm sm:text-base font-extrabold tracking-wide text-title-primary group-hover:text-btn-primary transition-colors duration-150">
+                      <span className="text-xs sm:text-sm font-extrabold tracking-wide text-title-primary group-hover:text-btn-primary transition-colors duration-150 text-center">
                         {category.name}
                       </span>
                     </div>
-                    <span
-                      className={`text-xs font-extrabold tabular-nums shrink-0 transition-colors duration-150 ${
-                        isSelected
-                          ? "text-btn-primary"
-                          : "text-accent-gold group-hover:text-btn-primary"
-                      }`}
-                    >
-                      {numberLabel}
-                    </span>
                   </div>
                 </button>
               </motion.div>

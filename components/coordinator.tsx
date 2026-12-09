@@ -1,18 +1,15 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
-import { Playfair_Display } from "next/font/google";
+
 import { motion, useReducedMotion } from "motion/react";
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  display: "swap",
-});
+
 
 type CoordinatorProfile = {
   id: string;
   name: string;
-  designation: string;
+  designation?: string;
   department?: string;
   image?: StaticImageData | string | null;
   alt: string;
@@ -31,37 +28,14 @@ const STUDENT_COORDINATORS: CoordinatorProfile[] = [
   {
     id: "student-1",
     name: "Ch. S. Varshini",
-    designation: "Cultural Secretary",
-    image:"/varshini.png",
-    alt: "Portrait of Ananya Sharma, Cultural Secretary",
+    image: "/varshini.png",
+    alt: "Portrait of Ch. S. Varshini, Student Coordinator",
   },
   {
     id: "student-2",
-    name: "Karthikeya Varma",
-    designation: "Event Operations Lead",
-    image: null,
-    alt: "Portrait of Karthikeya Varma, Event Operations Lead",
-  },
-  {
-    id: "student-3",
-    name: "Meghana Reddy",
-    designation: "Stage & Hospitality Head",
-    image: null,
-    alt: "Portrait of Meghana Reddy, Stage & Hospitality Head",
-  },
-  {
-    id: "student-4",
-    name: "Rohan Kulkarni",
-    designation: "Technical & Media Lead",
-    image: null,
-    alt: "Portrait of Rohan Kulkarni, Technical & Media Lead",
-  },
-  {
-    id: "student-5",
-    name: "Sai Priya Nair",
-    designation: "Registrations & PR Lead",
-    image: null,
-    alt: "Portrait of Sai Priya Nair, Registrations & PR Lead",
+    name: "Vaishnavi",
+    image: "/vaishnavi.jpeg",
+    alt: "Portrait of Vaishnavi, Student Coordinator",
   },
 ];
 
@@ -203,7 +177,7 @@ export default function Coordinator() {
           </p>
           <h2
             id="faculty-coordinator-heading"
-            className= "font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-wide text-warm-ivory text-balance"
+            className={`font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-wide text-warm-ivory text-balance`}
           >
             Faculty Coordinator
           </h2>
@@ -252,7 +226,7 @@ export default function Coordinator() {
               </p>
 
               <h3
-                className={`${playfair.className} text-3xl sm:text-4xl lg:text-[3.1rem] font-bold tracking-wide text-warm-ivory leading-[1.15] text-balance`}
+                className={`font-serif text-3xl sm:text-4xl lg:text-[3.1rem] font-bold tracking-wide text-warm-ivory leading-[1.15] text-balance`}
               >
                 {FACULTY_COORDINATOR.name}
               </h3>
@@ -300,14 +274,14 @@ export default function Coordinator() {
             Organizing Core Team
           </p>
           <h3
-            className={`${playfair.className} text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[0.14em] uppercase text-warm-ivory text-balance`}
+            className={`font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[0.14em] uppercase text-warm-ivory text-balance`}
           >
             STUDENT COORDINATORS
           </h3>
           <GoldOrnamentalDivider compact />
         </motion.div>
 
-        {/* 5 Student Profiles: 1 horizontal row on desktop, responsive grid on mobile */}
+        {/* 2 Student Profiles: centered two-column layout */}
         <motion.div
           initial={prefersReducedMotion ? false : "hidden"}
           whileInView="visible"
@@ -321,9 +295,9 @@ export default function Coordinator() {
               },
             },
           }}
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-5 gap-y-9 sm:gap-x-6 sm:gap-y-10 lg:gap-5 items-start"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-9 sm:gap-x-12 max-w-2xl mx-auto items-start justify-items-center"
         >
-          {STUDENT_COORDINATORS.map((student, index) => (
+          {STUDENT_COORDINATORS.map((student) => (
             <motion.article
               key={student.id}
               variants={
@@ -343,11 +317,7 @@ export default function Coordinator() {
               }
               whileHover={prefersReducedMotion ? undefined : { y: -6 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className={`group flex flex-col items-center text-center will-change-transform ${
-                index === STUDENT_COORDINATORS.length - 1
-                  ? "col-span-2 sm:col-span-1 justify-self-center w-full max-w-[200px] sm:max-w-none"
-                  : ""
-              }`}
+              className="group flex flex-col items-center text-center will-change-transform"
             >
               <HexagonalPortrait
                 src={student.image}
@@ -356,19 +326,15 @@ export default function Coordinator() {
               />
 
               <h4
-                className={`${playfair.className} mt-4 sm:mt-5 text-base sm:text-lg lg:text-[1.15rem] font-semibold tracking-wide text-warm-ivory group-hover:text-champagne-gold transition-colors duration-200 leading-snug`}
+                className={`font-serif mt-4 sm:mt-5 text-base sm:text-lg lg:text-[1.15rem] font-semibold tracking-wide text-warm-ivory group-hover:text-champagne-gold transition-colors duration-200 leading-snug`}
               >
                 {student.name}
               </h4>
 
               <div
                 aria-hidden="true"
-                className="my-1.5 h-[1px] w-14 bg-outline-gold/75 scale-x-55 group-hover:scale-x-100 group-hover:bg-outline-gold transition-transform duration-200 ease-out"
+                className="mt-1.5 h-[1px] w-14 bg-outline-gold/75 scale-x-55 group-hover:scale-x-100 group-hover:bg-outline-gold transition-transform duration-200 ease-out"
               />
-
-              <p className="text-xs sm:text-[13px] font-medium tracking-[0.08em] uppercase text-champagne-gold/85 leading-snug">
-                {student.designation}
-              </p>
             </motion.article>
           ))}
         </motion.div>

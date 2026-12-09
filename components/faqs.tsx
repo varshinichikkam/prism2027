@@ -50,7 +50,7 @@ const PRISM_FAQS: FaqItem[] = [
 ];
 
 export default function Faqs() {
-  const [openId, setOpenId] = useState<string | null>(PRISM_FAQS[0].id);
+  const [openId, setOpenId] = useState<string | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
   const toggleItem = (id: string) => {

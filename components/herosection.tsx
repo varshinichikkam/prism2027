@@ -46,52 +46,59 @@ export default function HeroSection() {
         </div>
 
         <div className="flex flex-col items-center lg:items-start justify-center text-center lg:text-left min-w-0 px-2 sm:px-0">
-          <p className="mb-3 text-xs sm:text-sm md:text-base font-bold tracking-[0.2em] uppercase text-accent-gold">
+          <p className="mb-2 sm:mb-2.5 text-xs sm:text-sm font-bold tracking-[0.22em] uppercase text-accent-gold">
             PRAGATI ENGINEERING COLLEGE PRESENTS
           </p>
 
-          <h1 className="text-title-primary font-black tracking-wider uppercase leading-none text-6xl sm:text-7xl md:text-8xl xl:text-[5.5rem]">
+          <h1 className="text-title-primary font-black tracking-wider uppercase leading-none text-4xl sm:text-5xl md:text-6xl">
             PRISM 2K27
           </h1>
 
-          <div className="mt-4 sm:mt-5 flex items-center gap-3 w-full max-w-xl justify-center lg:justify-start">
-            <span className="h-[2px] w-10 sm:w-14 bg-accent-gold shrink-0" />
-            <p className="text-sm sm:text-base md:text-lg lg:text-xl font-bold tracking-[0.18em] uppercase text-accent-gold">
+          <div className="mt-2.5 sm:mt-3 flex items-center gap-3 w-full max-w-xl justify-center lg:justify-start">
+            <span className="h-[2px] w-8 sm:w-12 bg-accent-gold shrink-0" />
+            <p className="text-xs sm:text-sm md:text-base font-bold tracking-[0.2em] uppercase text-accent-gold">
               WHERE TALENT MEETS GRANDEUR
             </p>
-            <span className="h-[2px] w-10 sm:w-14 bg-accent-gold shrink-0 lg:hidden" />
+            <span className="h-[2px] w-8 sm:w-12 bg-accent-gold shrink-0 lg:hidden" />
           </div>
 
-          <p className="mt-5 sm:mt-6 max-w-xl text-lg sm:text-xl md:text-2xl leading-relaxed font-medium text-text-body">
+          <p className="mt-5 sm:mt-6 max-w-xl text-base sm:text-lg md:text-xl leading-relaxed font-medium text-text-body">
             A Royal Celebration of Talent, Passion &amp; Brilliance.
           </p>
 
-          <div className="mt-6 sm:mt-7 flex items-center gap-3.5 sm:gap-4 justify-center lg:justify-start">
-            <div className="relative w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full overflow-hidden border-2 border-outline-gold bg-cream-gold shrink-0">
-              <Image
-                src="/bbclogo.jpeg"
-                alt="Basement Blues Club Logo"
-                fill
-                sizes="(max-width: 640px) 48px, (max-width: 768px) 56px, 64px"
-                className="object-cover object-center"
-                referrerPolicy="no-referrer"
-              />
-            </div>
-            <p className="text-base sm:text-lg md:text-xl font-semibold tracking-wide text-text-body">
+          <div className="mt-5 sm:mt-6 flex items-center justify-center lg:justify-start gap-2.5">
+            <p className="text-sm sm:text-base md:text-lg font-semibold tracking-wide text-text-body">
               Presented by{" "}
               <span className="font-extrabold text-title-primary">
                 Basement Blues Club
               </span>
             </p>
+            <div className="relative w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border-[1.5px] border-outline-gold bg-cream-gold shrink-0">
+              <Image
+                src="/bbclogo.jpeg"
+                alt="Basement Blues Club Logo"
+                fill
+                sizes="(max-width: 640px) 28px, 32px"
+                className="object-cover object-center"
+                referrerPolicy="no-referrer"
+              />
+            </div>
           </div>
 
-          <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-5 sm:gap-6 w-full">
-            <button
-              type="button"
-              className="px-7 py-3.5 min-h-[46px] rounded-md bg-btn-primary hover:bg-btn-hover text-cream-gold border border-outline-gold text-sm sm:text-base font-bold tracking-wider uppercase transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-outline-gold"
-            >
-              REGISTER NOW
-            </button>
+          <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-5 sm:gap-6 w-full">
+            <div className="flex flex-col items-center lg:items-start gap-2">
+              <a
+                href="https://forms.gle/3S623f7usRTrYSMLA"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center px-7 py-3.5 min-h-[46px] rounded-md bg-btn-primary hover:bg-btn-hover text-cream-gold border border-outline-gold text-sm sm:text-base font-bold tracking-wider uppercase transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-outline-gold"
+              >
+                REGISTER NOW
+              </a>
+              <p className="text-xs sm:text-sm font-bold tracking-wide text-btn-primary">
+                Last date : 20 Dec 2026
+              </p>
+            </div>
 
             <motion.aside
               aria-label="Event Date and Time"
