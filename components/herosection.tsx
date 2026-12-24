@@ -96,7 +96,7 @@ export default function HeroSection() {
                 REGISTER NOW
               </a>
               <p className="text-xs sm:text-sm font-bold tracking-wide text-btn-primary">
-                Last date : 20 Dec 2026
+                Last date : 26 Dec 2026
               </p>
             </div>
 
@@ -122,7 +122,7 @@ export default function HeroSection() {
                   <div className="bg-crimson-red/25 p-1 pb-6">
                     <div className="border-x border-t border-outline-gold/50 px-2 pt-2 pb-2 flex flex-col items-center text-center">
                       <span className="text-2xl sm:text-3xl font-black leading-none tabular-nums text-title-primary">
-                        11
+                        10
                       </span>
                       <span className="mt-0.5 text-[10px] font-extrabold tracking-[0.12em] uppercase text-text-body whitespace-nowrap">
                         January 2K27
