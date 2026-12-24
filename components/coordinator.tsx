@@ -1,9 +1,15 @@
 "use client";
 
+import { useRef, useState } from "react";
 import Image, { type StaticImageData } from "next/image";
-
-import { motion, useReducedMotion } from "motion/react";
-
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  GripHorizontal,
+} from "lucide-react";
 
 
 type CoordinatorProfile = {
@@ -11,6 +17,7 @@ type CoordinatorProfile = {
   name: string;
   designation?: string;
   department?: string;
+  branch?: string;
   image?: StaticImageData | string | null;
   alt: string;
 };
@@ -28,14 +35,142 @@ const STUDENT_COORDINATORS: CoordinatorProfile[] = [
   {
     id: "student-1",
     name: "Ch. S. Varshini",
+    branch: "CSE(AI)",
     image: "/varshini.png",
     alt: "Portrait of Ch. S. Varshini, Student Coordinator",
   },
   {
     id: "student-2",
-    name: "Vaishnavi",
+    name: "B.Surya Abhilash",
+    branch: "CSE",
+    image: "/suryabbc.jpeg",
+    alt: "Portrait of B.Surya Abhilash, Student Coordinator",
+  },
+  {
+    id: "student-3",
+    name: "K.S.A.Vaishnavi",
+    branch: "CSE(CS)",
     image: "/vaishnavi.jpeg",
-    alt: "Portrait of Vaishnavi, Student Coordinator",
+    alt: "Portrait of K.S.A.Vaishnavi, Student Coordinator",
+  },
+  {
+    id: "student-4",
+    name: "Deekshithaa.P",
+    branch: "CSE",
+    image: "/deekshithabbc.jpeg",
+    alt: "Portrait of Deekshithaa.P, Student Coordinator",
+  },
+  {
+    id: "student-5",
+    name: "Venkatesh",
+    branch: "CSE(AIML)",
+    image: "/venkatbbc.jpeg" ,
+    alt: "Portrait of Venkatesh, Student Coordinator",
+  },
+  {
+    id: "student-6",
+    name: "Sai Akhil Cholla",
+    branch: "CSE(DS)",
+    image: "/akhilbbc.jpeg" ,
+    alt: "Portrait of Sai Akhil Cholla, Student Coordinator",
+  },
+  {
+    id: "student-7",
+    name: "P. Lakshmi Chaitanya",
+    branch: "IT",
+    image: "/chaitanyabbc.jpeg",
+    alt: "Portrait of P. Lakshmi Chaitanya, Student Coordinator",
+  },
+  {
+    id: "student-8",
+    name: "V. Gayatri",
+    branch: "ECE",
+    image: "/gayatribbc.jpeg",
+    alt: "Portrait of V. Gayatri, Student Coordinator",
+  },
+  {
+    id: "student-9",
+    name: "G.Anusri",
+    branch: "EEE",
+    image: "/anusri.jpeg",
+    alt: "Portrait of G.Anusri, Student Coordinator",
+  },
+  {
+    id: "student-10",
+    name: "SRK.Akshara",
+    branch: "CSE(AIML)",
+    image: "/aksharabbc.jpeg" ,
+    alt: "Portrait of SRK.Akshara, Student Coordinator",
+  },
+  {
+    id: "student-11",
+    name: "O. Rama Krishna",
+    branch: "CSE(AI)",
+    image: "/rk.jpeg" ,
+    alt: "Portrait of O. Rama Krishna, Student Coordinator",
+  },
+  {
+    id: "student-12",
+    name: "P. Sailakshmi",
+    branch: "CSE(DS)",
+    image: "/sailakshmibbc.jpeg",
+    alt: "Portrait of P. Sailakshmi, Student Coordinator",
+  },
+  {
+    id: "student-13",
+    name: "B. Hema Madhulika",
+    branch: "CSE(CS)",
+    image: "/hemabbc.jpeg",
+    alt: "Portrait of B. Hema Madhulika, Student Coordinator",
+  },
+  {
+    id: "student-14",
+    name: "R. Jishnu Tej ",
+    branch: "CSE",
+    image: "/jishnubbc.jpeg",
+    alt: "Portrait of R. Jishnu Tej, Student Coordinator",
+  },
+  {
+    id: "student-15",
+    name: "Akshaya",
+    branch: "ECE",
+    image: "/akshayaecebbc.jpeg",
+    alt: "Portrait of Akshaya, Student Coordinator",
+  },
+  {
+    id: "student-16",
+    name: "Mkr Yashasvi",
+    branch: "IT",
+    image: "/yashasvibbc.jpeg",
+    alt: "Portrait of Mkr Yashasvi, Student Coordinator",
+  },
+  {
+    id: "student-17",
+    name: "S. Mounika",
+    branch: "CIVIL",
+    image: null,
+    alt: "Portrait of S. Mounika, Student Coordinator",
+  },
+  {
+    id: "student-18",
+    name: "Santhoshi",
+    branch: "MECH",
+    image: null,
+    alt: "Portrait of Santhoshi, Student Coordinator",
+  },
+  {
+    id: "student-19",
+    name: "P. Satya swaroop",
+    branch: "CIVIL",
+    image: null,
+    alt: "Portrait of P. Satya swaroop, Student Coordinator",
+  },
+  {
+    id: "student-20",
+    name: "Jyothika",
+    branch: "MECH",
+    image: null,
+    alt: "Portrait of Jyothika, Student Coordinator",
   },
 ];
 
@@ -140,6 +275,221 @@ function HexagonalPortrait({
   );
 }
 
+function MobileStudentCoordinators({
+  prefersReducedMotion,
+}: {
+  prefersReducedMotion: boolean | null;
+}) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const isDraggingRef = useRef(false);
+
+  const total = STUDENT_COORDINATORS.length;
+
+  const goToPrev = () => {
+    setActiveIndex((prev) => (prev - 1 + total) % total);
+  };
+
+  const goToNext = () => {
+    setActiveIndex((prev) => (prev + 1) % total);
+  };
+
+  const stackedOffsets = [2, 1, 0];
+
+  return (
+    <div className="block md:hidden w-full">
+      {/* Click-to-open toggle header */}
+      <div className="flex items-center justify-center mb-6">
+        <button
+          type="button"
+          aria-expanded={isOpen}
+          onClick={() => setIsOpen((prev) => !prev)}
+          className="inline-flex items-center justify-center gap-2.5 px-5 py-2.5 rounded-xl border border-outline-gold/75 bg-deep-royal-red/80 hover:bg-btn-primary text-champagne-gold text-xs font-bold tracking-[0.16em] uppercase shadow-md transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline-gold"
+        >
+          <span>
+            {isOpen ? "Close Coordinators" : `View All ${total} Coordinators`}
+          </span>
+          {isOpen ? (
+            <ChevronUp className="w-4 h-4 shrink-0" aria-hidden="true" />
+          ) : (
+            <ChevronDown className="w-4 h-4 shrink-0" aria-hidden="true" />
+          )}
+        </button>
+      </div>
+
+      <AnimatePresence mode="wait" initial={false}>
+        {!isOpen ? (
+          <motion.div
+            key="mobile-deck"
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -12 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col items-center"
+          >
+            {/* Draggable Card Stack */}
+            <div className="relative w-[264px] h-[306px] mx-auto select-none">
+              {stackedOffsets.map((offset) => {
+                const idx = (activeIndex + offset) % total;
+                const student = STUDENT_COORDINATORS[idx];
+                const isFront = offset === 0;
+
+                if (isFront) {
+                  return (
+                    <motion.article
+                      key={student.id}
+                      drag={prefersReducedMotion ? false : "x"}
+                      dragConstraints={{ left: 0, right: 0 }}
+                      dragElastic={0.45}
+                      whileDrag={{ scale: 1.03, rotate: 2 }}
+                      onDragStart={() => {
+                        isDraggingRef.current = true;
+                      }}
+                      onDragEnd={(_, info) => {
+                        if (
+                          info.offset.x < -50 ||
+                          info.velocity.x < -300
+                        ) {
+                          goToNext();
+                        } else if (
+                          info.offset.x > 50 ||
+                          info.velocity.x > 300
+                        ) {
+                          goToPrev();
+                        }
+                        setTimeout(() => {
+                          isDraggingRef.current = false;
+                        }, 120);
+                      }}
+                      onClick={() => {
+                        if (!isDraggingRef.current) {
+                          setIsOpen(true);
+                        }
+                      }}
+                      initial={
+                        prefersReducedMotion
+                          ? false
+                          : { scale: 0.94, opacity: 0, y: 10 }
+                      }
+                      animate={{ scale: 1, opacity: 1, y: 0, x: 0, rotate: 0 }}
+                      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                      className="group absolute inset-0 z-30 rounded-2xl border border-outline-gold/80 bg-gradient-to-b from-royal-burgundy to-deep-royal-red px-5 py-6 flex flex-col items-center justify-center text-center shadow-[0_20px_42px_-12px_var(--color-deep-royal-red)] touch-pan-y cursor-grab active:cursor-grabbing will-change-transform"
+                    >
+                      <div className="mb-2 flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.16em] uppercase text-outline-gold/80">
+                        <GripHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Drag or Tap</span>
+                      </div>
+
+                      <HexagonalPortrait
+                        src={student.image}
+                        alt={student.alt}
+                        size="small"
+                      />
+
+                      <h4
+                        className={`font-playfair mt-4 text-lg font-semibold tracking-wide text-warm-ivory leading-snug`}
+                      >
+                        {student.name}
+                      </h4>
+
+                      <div
+                        aria-hidden="true"
+                        className="my-1.5 h-[1px] w-14 bg-outline-gold/80"
+                      />
+
+                      <p className="text-xs font-medium tracking-[0.12em] uppercase text-champagne-gold/90">
+                        {student.branch}
+                      </p>
+                    </motion.article>
+                  );
+                }
+
+                return (
+                  <div
+                    key={student.id}
+                    aria-hidden="true"
+                    style={{
+                      transform: `translateY(${offset * 10}px) scale(${
+                        1 - offset * 0.05
+                      })`,
+                      zIndex: 30 - offset * 10,
+                    }}
+                    className="pointer-events-none absolute inset-0 rounded-2xl border border-outline-gold/45 bg-deep-royal-red/90 shadow-lg transition-transform duration-200"
+                  />
+                );
+              })}
+            </div>
+
+            {/* Deck Controls & Counter */}
+            <div className="mt-8 flex items-center justify-center gap-4">
+              <button
+                type="button"
+                aria-label="Previous coordinator"
+                onClick={goToPrev}
+                className="w-9 h-9 rounded-full border border-outline-gold/70 bg-deep-royal-red/80 hover:bg-btn-primary text-champagne-gold flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <span className="text-xs font-bold tracking-[0.18em] uppercase text-outline-gold tabular-nums">
+                {activeIndex + 1} / {total}
+              </span>
+              <button
+                type="button"
+                aria-label="Next coordinator"
+                onClick={goToNext}
+                className="w-9 h-9 rounded-full border border-outline-gold/70 bg-deep-royal-red/80 hover:bg-btn-primary text-champagne-gold flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="mobile-expanded-grid"
+            initial={
+              prefersReducedMotion ? false : { opacity: 0, y: -10, scale: 0.98 }
+            }
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={
+              prefersReducedMotion ? undefined : { opacity: 0, y: -10, scale: 0.98 }
+            }
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="grid grid-cols-2 gap-x-4 gap-y-8 items-start justify-items-center"
+          >
+            {STUDENT_COORDINATORS.map((student) => (
+              <article
+                key={`mobile-grid-${student.id}`}
+                className="group flex flex-col items-center text-center"
+              >
+                <HexagonalPortrait
+                  src={student.image}
+                  alt={student.alt}
+                  size="small"
+                />
+
+                <h4
+                  className={`font-playfair  mt-3.5 text-sm font-semibold tracking-wide text-warm-ivory leading-snug`}
+                >
+                  {student.name}
+                </h4>
+
+                <div
+                  aria-hidden="true"
+                  className="my-1.5 h-[1px] w-12 bg-outline-gold/75"
+                />
+
+                <p className="text-[11px] font-medium tracking-[0.1em] uppercase text-champagne-gold/85 leading-snug">
+                  {student.branch}
+                </p>
+              </article>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 export default function Coordinator() {
   const prefersReducedMotion = useReducedMotion();
 
@@ -177,7 +527,7 @@ export default function Coordinator() {
           </p>
           <h2
             id="faculty-coordinator-heading"
-            className={`font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-wide text-warm-ivory text-balance`}
+            className={`font-playfair  text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-wide text-warm-ivory text-balance`}
           >
             Faculty Coordinator
           </h2>
@@ -226,7 +576,7 @@ export default function Coordinator() {
               </p>
 
               <h3
-                className={`font-serif text-3xl sm:text-4xl lg:text-[3.1rem] font-bold tracking-wide text-warm-ivory leading-[1.15] text-balance`}
+                className={`font-playfair  text-3xl sm:text-4xl lg:text-[3.1rem] font-bold tracking-wide text-warm-ivory leading-[1.15] text-balance`}
               >
                 {FACULTY_COORDINATOR.name}
               </h3>
@@ -274,28 +624,31 @@ export default function Coordinator() {
             Organizing Core Team
           </p>
           <h3
-            className={`font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[0.14em] uppercase text-warm-ivory text-balance`}
+            className={`font-playfair  text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[0.14em] uppercase text-warm-ivory text-balance`}
           >
             STUDENT COORDINATORS
           </h3>
           <GoldOrnamentalDivider compact />
         </motion.div>
 
-        {/* 2 Student Profiles: centered two-column layout */}
+        {/* Mobile View: Drag-and-drop card stack + click to open all 20 */}
+        <MobileStudentCoordinators prefersReducedMotion={prefersReducedMotion} />
+
+        {/* Desktop/Tablet View: 20 Student Profiles Grid */}
         <motion.div
           initial={prefersReducedMotion ? false : "hidden"}
           whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 0.1 }}
           variants={{
             hidden: {},
             visible: {
               transition: {
-                staggerChildren: 0.08,
-                delayChildren: 0.08,
+                staggerChildren: 0.04,
+                delayChildren: 0.05,
               },
             },
           }}
-          className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-9 sm:gap-x-12 max-w-2xl mx-auto items-start justify-items-center"
+          className="hidden md:grid md:grid-cols-4 lg:grid-cols-5 gap-x-5 gap-y-9 lg:gap-x-6 lg:gap-y-10 items-start justify-items-center"
         >
           {STUDENT_COORDINATORS.map((student) => (
             <motion.article
@@ -309,7 +662,7 @@ export default function Coordinator() {
                         opacity: 1,
                         y: 0,
                         transition: {
-                          duration: 0.55,
+                          duration: 0.5,
                           ease: [0.16, 1, 0.3, 1],
                         },
                       },
@@ -326,15 +679,19 @@ export default function Coordinator() {
               />
 
               <h4
-                className={`font-serif mt-4 sm:mt-5 text-base sm:text-lg lg:text-[1.15rem] font-semibold tracking-wide text-warm-ivory group-hover:text-champagne-gold transition-colors duration-200 leading-snug`}
+                className={`font-playfair  mt-4 sm:mt-5 text-base sm:text-lg lg:text-[1.1rem] font-semibold tracking-wide text-warm-ivory group-hover:text-champagne-gold transition-colors duration-200 leading-snug`}
               >
                 {student.name}
               </h4>
 
               <div
                 aria-hidden="true"
-                className="mt-1.5 h-[1px] w-14 bg-outline-gold/75 scale-x-55 group-hover:scale-x-100 group-hover:bg-outline-gold transition-transform duration-200 ease-out"
+                className="my-1.5 h-[1px] w-14 bg-outline-gold/75 scale-x-55 group-hover:scale-x-100 group-hover:bg-outline-gold transition-transform duration-200 ease-out"
               />
+
+              <p className="text-xs sm:text-[13px] font-medium tracking-[0.12em] uppercase text-champagne-gold/85 leading-snug">
+                {student.branch}
+              </p>
             </motion.article>
           ))}
         </motion.div>

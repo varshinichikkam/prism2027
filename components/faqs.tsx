@@ -21,7 +21,7 @@ const PRISM_FAQS: FaqItem[] = [
     id: "faq-1",
     question: "When and where is PRISM 2K27 being held?",
     answer:
-      "PRISM 2K27 will take place on 11 January 2K27 from 10:00 AM to 4:00 PM at Pragati Engineering College, presented by Basement Blues Club.",
+      "PRISM 2K27 will take place on 10 January 2K27 from 10:00 AM to 4:00 PM at Pragati Engineering College, presented by Basement Blues Club.",
   },
   {
     id: "faq-2",

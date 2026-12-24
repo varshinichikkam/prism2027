@@ -25,3 +25,7 @@
   --color-card-bg: #F7E7B2;
   --color-text-body: #4A001F;
 }
+
+.font-playfair {
+  font-family: var(--font-playfair), Georgia, serif;
+}

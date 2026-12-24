@@ -122,7 +122,7 @@ export default function HeroSection() {
                   <div className="bg-crimson-red/25 p-1 pb-6">
                     <div className="border-x border-t border-outline-gold/50 px-2 pt-2 pb-2 flex flex-col items-center text-center">
                       <span className="text-2xl sm:text-3xl font-black leading-none tabular-nums text-title-primary">
-                        10
+                        11
                       </span>
                       <span className="mt-0.5 text-[10px] font-extrabold tracking-[0.12em] uppercase text-text-body whitespace-nowrap">
                         January 2K27
@@ -133,7 +133,7 @@ export default function HeroSection() {
                         <span className="h-[1px] flex-1 bg-accent-gold/70" />
                       </div>
                       <span className="text-[9px] sm:text-[10px] font-extrabold tracking-[0.1em] uppercase text-btn-primary tabular-nums whitespace-nowrap">
-                        9:30 AM to 4:00 PM
+                        10 AM to 4 PM
                       </span>
                     </div>
                   </div>
