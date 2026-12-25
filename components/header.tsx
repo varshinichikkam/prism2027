@@ -49,7 +49,7 @@ export default function Header() {
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center px-3 py-2 sm:px-5 sm:py-2.5 min-h-[40px] text-xs sm:text-sm font-semibold rounded-md bg-deep-royal-red/85 hover:bg-btn-hover text-cream-gold border border-outline-gold shadow-sm transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-outline-gold"
           >
-            Register Now
+            Registration closed
           </a>
         </div>
       </div>

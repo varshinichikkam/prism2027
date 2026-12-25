@@ -79,15 +79,15 @@ const GALLERY_PETALS = [
 ] as const;
 
 const EVENT_CATEGORIES = [
-  { id: 1, emoji: "💃", name: "Classical Dance" },
-  { id: 2, emoji: "🕶️", name: "Retro Theme Walk" },
-  { id: 3, emoji: "🎬", name: "Remake of a Scene / Dance" },
-  { id: 4, emoji: "🕺", name: "Dance" },
-  { id: 5, emoji: "🎶", name: "Musical Instruments" },
-  { id: 6, emoji: "🎥", name: "Reels Making" },
-  { id: 7, emoji: "🎭", name: "Skit" },
-  { id: 8, emoji: "🎤", name: "Singing" },
-  { id: 9, emoji: "😂", name: "Stand-Up Comedy" },
+  { id: 1, emoji: "💃", name: "Classical Dance - 22" },
+  { id: 2, emoji: "🕶️", name: "Retro Theme Walk - 11" },
+  { id: 3, emoji: "🎬", name: "Remake of a Scene / Dance -26" },
+  { id: 4, emoji: "🕺", name: "Dance - 186" },
+  { id: 5, emoji: "🎶", name: "Ramayanam - 5" },
+  { id: 6, emoji: "🎥", name: "Reels Making - 11" },
+  { id: 7, emoji: "🎭", name: "Unity and Diversity - 9" },
+  { id: 8, emoji: "🎤", name: "Singing - 13" },
+  { id: 9, emoji: "😂", name: "Stand-Up Comedy - 3" },
 ] as const;
 
 function PetalPhoto({
