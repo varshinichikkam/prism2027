@@ -132,10 +132,10 @@ const STUDENT_COORDINATORS: CoordinatorProfile[] = [
   },
   {
     id: "student-15",
-    name: "Akshaya",
+    name: "Akshitha",
     branch: "ECE",
     image: "/akshayaecebbc.jpeg",
-    alt: "Portrait of Akshaya, Student Coordinator",
+    alt: "Portrait of Akshitha, Student Coordinator",
   },
   {
     id: "student-16",
@@ -148,28 +148,22 @@ const STUDENT_COORDINATORS: CoordinatorProfile[] = [
     id: "student-17",
     name: "S. Mounika",
     branch: "CIVIL",
-    image: null,
+    image: "/mounikabbc.png",
     alt: "Portrait of S. Mounika, Student Coordinator",
   },
+
   {
     id: "student-18",
-    name: "Santhoshi",
-    branch: "MECH",
-    image: null,
-    alt: "Portrait of Santhoshi, Student Coordinator",
-  },
-  {
-    id: "student-19",
     name: "P. Satya swaroop",
     branch: "CIVIL",
-    image: null,
+    image: "/satyabbc.jpeg",
     alt: "Portrait of P. Satya swaroop, Student Coordinator",
   },
   {
-    id: "student-20",
+    id: "student-19",
     name: "Jyothika",
     branch: "MECH",
-    image: null,
+    image:"/jyothikabbc.jpeg",
     alt: "Portrait of Jyothika, Student Coordinator",
   },
 ];

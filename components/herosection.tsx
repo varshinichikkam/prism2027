@@ -93,10 +93,10 @@ export default function HeroSection() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center px-7 py-3.5 min-h-[46px] rounded-md bg-btn-primary hover:bg-btn-hover text-cream-gold border border-outline-gold text-sm sm:text-base font-bold tracking-wider uppercase transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-outline-gold"
               >
-                REGISTER NOW
+                REGISTRATION CLOSED
               </a>
               <p className="text-xs sm:text-sm font-bold tracking-wide text-btn-primary">
-                Last date : 26 Dec 2026
+                Last date : 24 Dec 2026
               </p>
             </div>
 
